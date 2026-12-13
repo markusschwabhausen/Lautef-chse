@@ -14,8 +14,7 @@ button{border:0;border-radius:12px;padding:12px;background:white;color:#304536;f
 main{position:relative;overflow:hidden;height:65vh;min-height:280px;background:linear-gradient(#b8e3f2 0%,#e7f4d0 55%,#a8c77d 56%,#7eaa59 100%);border-radius:24px;margin:0 10px}
 svg{width:100%;height:100%}
 .fox{
-  transform:translateX(0);
-  transition:transform 1.4s ease-in-out;
+  will-change:transform;
 }
 .paws{
   opacity:0;
@@ -23,19 +22,6 @@ svg{width:100%;height:100%}
 }
 .loud .paws{
   opacity:1;
-}
-.quiet .fox > use:first-child{
-  animation:eat 1.2s ease-in-out 1.4s infinite alternate;
-}
-.gone .left{
-  transform:translateX(-1400px);
-}
-.gone .right{
-  transform:translateX(1400px);
-}
-@keyframes eat{
-  from{transform:translateY(0);}
-  to{transform:translateY(9px);}
 }
 footer{padding:12px;text-align:center}
 meter{width:80%;height:24px}
@@ -265,6 +251,59 @@ $('start').textContent='Mikrofon starten';
 $('start').disabled=false;
 }
 };
+const foxes = [...document.querySelectorAll('.fox')];
+const positions = foxes.map(() => 0);
+let lastFrame = 0;
+let eatingTime = 0;
+
+function animateFoxes(time) {
+  const dt = lastFrame
+    ? Math.min((time-lastFrame)/1000, 0.05)
+    : 0;
+
+  lastFrame = time;
+
+  const target = state === 2 ? 1400 : 0;
+
+  foxes.forEach((fox, i) => {
+    const difference = target - positions[i];
+    const step = 1000 * dt;
+
+    if (Math.abs(difference) <= step) {
+      positions[i] = target;
+    } else {
+      positions[i] += Math.sign(difference)*step;
+    }
+  });
+
+  const arrived = positions.every(p => p === 0);
+
+  if (state === 0 && arrived) {
+    eatingTime += dt;
+  } else {
+    eatingTime = 0;
+  }
+
+  foxes.forEach((fox, i) => {
+    const direction = fox.classList.contains('left')
+      ? -1 : 1;
+
+    const x = positions[i]*direction;
+
+    const y = state === 0 && arrived
+      ? 4*(1-Math.cos(eatingTime*5))
+      : 0;
+
+    fox.setAttribute(
+      'transform',
+      'translate('+x+' '+y+')'
+    );
+  });
+
+  requestAnimationFrame(animateFoxes);
+}
+
+requestAnimationFrame(animateFoxes);
 </script>
 </body>
 </html>
