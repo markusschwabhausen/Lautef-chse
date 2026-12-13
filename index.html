@@ -217,7 +217,7 @@ function tick(t){
 an.getFloatTimeDomainData(data);
 let sum=0;
 for(const x of data)sum+=x*x;
-const level=Math.min(100,Math.sqrt(sum/data.length)*100*+$('g').value);
+const level=Math.min(100,Math.sqrt(sum/data.length)*1000*+$('g').value);  
 avg=.9*avg+.1*level;
 $('meter').value=avg;
 $('reading').textContent=Math.round(avg)+' %';
