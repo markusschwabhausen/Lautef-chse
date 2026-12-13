@@ -13,13 +13,30 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 button{border:0;border-radius:12px;padding:12px;background:white;color:#304536;font:inherit;cursor:pointer}
 main{position:relative;overflow:hidden;height:65vh;min-height:280px;background:linear-gradient(#b8e3f2 0%,#e7f4d0 55%,#a8c77d 56%,#7eaa59 100%);border-radius:24px;margin:0 10px}
 svg{width:100%;height:100%}
-.fox{transition:transform 1.4s ease-in-out}
-.paws{opacity:0;transition:opacity .25s}
-.loud .paws{opacity:1}
-.quiet .fox{animation:eat 1.2s ease-in-out infinite alternate}
-.gone .left{transform:translateX(-1400px)}
-.gone .right{transform:translateX(1400px)}
-@keyframes eat{to{transform:translateY(9px)}}
+.fox{
+  transform:translateX(0);
+  transition:transform 1.4s ease-in-out;
+}
+.paws{
+  opacity:0;
+  transition:opacity .25s;
+}
+.loud .paws{
+  opacity:1;
+}
+.quiet .fox > use:first-child{
+  animation:eat 1.2s ease-in-out 1.4s infinite alternate;
+}
+.gone .left{
+  transform:translateX(-1400px);
+}
+.gone .right{
+  transform:translateX(1400px);
+}
+@keyframes eat{
+  from{transform:translateY(0);}
+  to{transform:translateY(9px);}
+}
 footer{padding:12px;text-align:center}
 meter{width:80%;height:24px}
 dialog{border:0;border-radius:20px;padding:24px;width:min(440px,94vw);color:#304536}
